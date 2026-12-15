@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "Lichess",
+  "id": "alperkagankaya-lichess-datasource",
+  "metrics": true,
+  "routes": [
+    {
+      "path": "lichess",
+      "url": "{{ .JsonData.lichessUrl }}",
+      "headers": [{ "name": "User-Agent", "content": "lichess-time-pressure-grafana-plugin/1.0" }]
+    }
+  ],
+  "info": {
+    "description": "Loads a Lichess player's computer-analysed games (moves, positions, evaluations and clock times). MIS 233 final project, Fall 2026.",
+    "author": {
+      "name": "Alper Kağan Kaya"
+    },
+    "keywords": ["datasource", "chess", "lichess"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [{ "name": "Lichess API", "url": "https://lichess.org/api" }],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

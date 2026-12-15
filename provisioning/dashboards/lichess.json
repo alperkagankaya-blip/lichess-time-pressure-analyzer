@@ -1,0 +1,303 @@
+{
+  "uid": "lichess-time-pressure",
+  "title": "Lichess Time Pressure Analyzer",
+  "editable": true,
+  "schemaVersion": 39,
+  "version": 5,
+  "tags": [
+    "lichess",
+    "mis233"
+  ],
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "refresh": "",
+  "templating": {
+    "list": [
+      {
+        "type": "textbox",
+        "name": "username",
+        "label": "Lichess username",
+        "query": "EricRosen",
+        "current": {
+          "text": "EricRosen",
+          "value": "EricRosen"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "EricRosen",
+            "value": "EricRosen"
+          }
+        ]
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "alperkagankaya-lichesspressure-panel",
+      "title": "Lichess Time Pressure — $username",
+      "gridPos": {
+        "h": 15,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "alperkagankaya-lichess-datasource",
+        "uid": "lichess"
+      },
+      "options": {
+        "defaultView": "game",
+        "boardTheme": "brown",
+        "orientation": "player",
+        "showClock": true,
+        "mistakeThreshold": 10,
+        "blunderThreshold": 15
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "alperkagankaya-lichess-datasource",
+            "uid": "lichess"
+          },
+          "username": "$username",
+          "maxGames": 50,
+          "speed": "blitz"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "alperkagankaya-lichesspressure-panel",
+      "title": "Does $username make more errors under time pressure?",
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 15
+      },
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Dashboard --"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "datasource",
+            "uid": "-- Dashboard --"
+          },
+          "panelId": 1
+        }
+      ],
+      "options": {
+        "defaultView": "pressure",
+        "boardTheme": "brown",
+        "orientation": "player",
+        "showClock": true,
+        "mistakeThreshold": 10,
+        "blunderThreshold": 15
+      }
+    },
+    {
+      "id": 4,
+      "type": "alperkagankaya-lichesspressure-panel",
+      "title": "AI model: what predicts $username's mistakes?",
+      "gridPos": {
+        "h": 17,
+        "w": 24,
+        "x": 0,
+        "y": 27
+      },
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Dashboard --"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "datasource",
+            "uid": "-- Dashboard --"
+          },
+          "panelId": 1
+        }
+      ],
+      "options": {
+        "defaultView": "model",
+        "boardTheme": "brown",
+        "orientation": "player",
+        "showClock": true,
+        "mistakeThreshold": 10,
+        "blunderThreshold": 15
+      }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Raw moves from the Lichess data source",
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 44
+      },
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Dashboard --"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "datasource",
+            "uid": "-- Dashboard --"
+          },
+          "panelId": 1
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "minWidth": 50
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gameId"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ply"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 50
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "color"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 65
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "san"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "eval (cp)"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "clock"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "judgment"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "isPlayerMove"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          }
+        ]
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "white": true,
+              "black": true,
+              "result": true,
+              "speed": true,
+              "opening": true,
+              "playerColor": true,
+              "gameStart": true,
+              "moveNumber": true,
+              "mate": true
+            },
+            "indexByName": {
+              "gameId": 0,
+              "ply": 1,
+              "color": 2,
+              "san": 3,
+              "eval": 4,
+              "clock": 5,
+              "judgment": 6,
+              "isPlayerMove": 7,
+              "fen": 8
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

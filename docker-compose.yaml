@@ -1,0 +1,25 @@
+# One Grafana instance with both plugins of the project loaded.
+# Build both plugins first (npm run build in each folder), then: docker compose up -d
+# Grafana: http://localhost:3000 (no login needed, anonymous Admin for local development only)
+services:
+  grafana:
+    image: grafana/grafana:${GRAFANA_VERSION:-13.2.4}
+    container_name: lichess-grafana
+    ports:
+      - 3000:3000
+    environment:
+      # Local development only: everyone is Admin and unsigned plugins are allowed.
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_DEFAULT_APP_MODE: development
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: alperkagankaya-lichesspressure-panel,alperkagankaya-lichess-datasource
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/dashboards/lichess.json
+      GF_LOG_FILTERS: plugin.alperkagankaya-lichess-datasource:debug,plugin.alperkagankaya-lichesspressure-panel:debug
+    volumes:
+      # Each plugin's build output (dist/) becomes a plugin folder inside Grafana.
+      - ./alperkagankaya-lichesspressure-panel/dist:/var/lib/grafana/plugins/alperkagankaya-lichesspressure-panel
+      - ./alperkagankaya-lichess-datasource/dist:/var/lib/grafana/plugins/alperkagankaya-lichess-datasource
+      # Data sources and dashboards created automatically at startup.
+      - ./provisioning:/etc/grafana/provisioning
+      # The panel plugin's sample dashboard (used by its e2e tests).
+      - ./alperkagankaya-lichesspressure-panel/provisioning/dashboards:/var/lib/grafana/dashboards/panel-dev

@@ -1,0 +1,13 @@
+apiVersion: 1
+
+# Same Lichess entry as ../../provisioning/datasources/datasources.yml.
+# The panel's e2e tests run against the Grafana started from the project root (docker-compose.yaml).
+datasources:
+  - name: Lichess
+    uid: lichess
+    type: alperkagankaya-lichess-datasource
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      lichessUrl: https://lichess.org

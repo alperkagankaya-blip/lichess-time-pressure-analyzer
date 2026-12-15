@@ -1,0 +1,12 @@
+apiVersion: 1
+
+# Same Lichess entry as ../../provisioning/datasources/datasources.yml (used by this plugin's e2e tests).
+datasources:
+  - name: Lichess
+    uid: lichess
+    type: alperkagankaya-lichess-datasource
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      lichessUrl: https://lichess.org

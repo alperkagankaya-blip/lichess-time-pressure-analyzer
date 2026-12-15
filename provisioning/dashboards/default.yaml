@@ -1,0 +1,13 @@
+apiVersion: 1
+
+providers:
+  - name: Lichess
+    folder: ''
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards
+  - name: Panel plugin samples
+    folder: Plugin development
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards/panel-dev

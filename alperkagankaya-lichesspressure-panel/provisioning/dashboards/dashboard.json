@@ -1,0 +1,48 @@
+{
+  "uid": "lichess-panel-dev",
+  "title": "Panel plugin dev (Lichess, 3 games)",
+  "editable": true,
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "alperkagankaya-lichesspressure-panel",
+      "title": "Lichess Time Pressure (dev)",
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "alperkagankaya-lichess-datasource",
+        "uid": "lichess"
+      },
+      "options": {
+        "boardTheme": "brown",
+        "orientation": "player",
+        "showClock": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "alperkagankaya-lichess-datasource",
+            "uid": "lichess"
+          },
+          "username": "EricRosen",
+          "maxGames": 3,
+          "speed": "blitz"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "Lichess Time Pressure",
+  "id": "alperkagankaya-lichesspressure-panel",
+  "info": {
+    "keywords": ["panel", "chess", "lichess", "time pressure"],
+    "description": "Chessboard, evaluation chart and time-pressure blunder analysis for Lichess games. MIS 233 final project, Fall 2026.",
+    "author": {
+      "name": "Alper Kağan Kaya"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

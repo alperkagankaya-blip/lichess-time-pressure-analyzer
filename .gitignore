@@ -1,0 +1,19 @@
+# Dependencies and build output (rebuilt with npm ci && npm run build)
+node_modules/
+dist/
+
+# Test output and Playwright login state
+test-results/
+playwright-report/
+playwright/.auth/
+.eslintcache
+coverage/
+
+# Local editor / OS / Claude Code session files
+.DS_Store
+.vscode/
+.idea/
+*.log
+.env
+.env.*
+.claude/settings.local.json
