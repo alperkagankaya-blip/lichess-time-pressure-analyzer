@@ -126,6 +126,9 @@ describe('trainModel', () => {
     expect(text.detail).toMatch(
       /^Each 10% less of the starting clock multiplies the odds of a mistake or blunder by ×1\.\d\d/
     );
+    // Synthetic games only have the clock and the move number, so only the stage of the game is held equal.
+    expect(text.detail).toContain(', comparing moves at the same stage of the game. ');
+    expect(text.comparison).toMatch(/^With all moves mixed together, less time gives/);
     expect(text.validation).toContain('5-fold cross-validation by game');
   });
 });

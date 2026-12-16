@@ -154,9 +154,9 @@ describe('AI model', () => {
     );
     render(<ModelView report={report} name="Hero" width={1000} height={500} />);
     expect(screen.getByTestId('model-verdict')).toHaveAttribute('data-verdict', 'more-errors');
-    expect(screen.getByTestId('model-coef-clockShare')).toHaveTextContent('Less time on the clock');
+    expect(screen.getByTestId('model-coef-clockShare')).toHaveTextContent('Less time — like-for-like');
     expect(screen.getByTestId('model-coef-moveNumber')).toBeInTheDocument();
-    expect(screen.getByTestId('model-coef-naive')).toHaveTextContent('Clock alone (not adjusted)');
+    expect(screen.getByTestId('model-coef-naive')).toHaveTextContent('Less time — all moves mixed');
     expect(screen.getByTestId('model-risk-curve')).toBeInTheDocument();
     expect(screen.getByTestId('model-notes')).toHaveTextContent('AUC');
   });

@@ -67,7 +67,7 @@ const ForestPlot = ({ rows, width }: { rows: Array<{ c: Coefficient; naive?: boo
             data-testid={`model-coef-${naive ? 'naive' : c.feature.key}`}
           >
             <text x={0} y={y - 2} fontSize={12} fill={theme.colors.text.primary}>
-              {naive ? 'Clock alone (not adjusted)' : c.feature.label}
+              {naive ? 'Less time — all moves mixed' : c.feature.label}
             </text>
             <text x={0} y={y + 11} fontSize={10} fill={theme.colors.text.secondary}>
               per {c.feature.unitLabel}

@@ -11,6 +11,8 @@ export interface FeatureDef {
   label: string;
   unit: number;
   unitLabel: string;
+  /** How the model compares moves when this factor is held equal, e.g. "at the same stage of the game". */
+  heldEqual: string;
   description: string;
 }
 
@@ -19,9 +21,10 @@ export type FeatureKey = 'clockShare' | 'moveNumber' | 'oneSided' | 'mobility';
 export const FEATURES: FeatureDef[] = [
   {
     key: 'clockShare',
-    label: 'Less time on the clock',
+    label: 'Less time — like-for-like',
     unit: -0.1,
     unitLabel: '10% less of the starting clock',
+    heldEqual: 'with the same time left',
     description: 'Time left before the move, as a share of the starting time',
   },
   {
@@ -29,21 +32,24 @@ export const FEATURES: FeatureDef[] = [
     label: 'Later in the game',
     unit: 10,
     unitLabel: '10 moves later',
+    heldEqual: 'at the same stage of the game',
     description: 'Move number (game phase)',
   },
   {
     key: 'oneSided',
-    label: 'More one-sided position',
+    label: 'One side clearly ahead',
     unit: 10,
-    unitLabel: '10 points further from equal',
+    unitLabel: '10 points further from 50–50',
+    heldEqual: 'in games that are equally decided',
     description:
       "Distance of the mover's winning chances from 50% before the move (a decided game leaves little to lose)",
   },
   {
     key: 'mobility',
-    label: 'More legal moves',
+    label: 'More complex position',
     unit: 10,
-    unitLabel: '10 more legal moves',
+    unitLabel: '10 more possible moves',
+    heldEqual: 'in equally complex positions',
     description: 'Number of legal moves in the position (a simple complexity measure)',
   },
 ];

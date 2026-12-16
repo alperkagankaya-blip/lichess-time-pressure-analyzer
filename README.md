@@ -10,7 +10,7 @@ Two Grafana plugins that answer one question about a chess player:
 
 - **Lichess data source plugin** loads a player's computer-analysed games from the public Lichess API and turns every move into a table row: move number, position (FEN), engine evaluation and remaining clock time.
 - **Lichess Time Pressure panel plugin** shows each game on a chessboard with an evaluation chart. It detects mistakes and blunders on its own, and measures across all loaded games whether the error rate goes up as the clock runs down.
-- **An AI model inside the panel**: a logistic regression, trained in the browser on the loaded games, separates the effect of the clock from the effect of the position (game phase, how one-sided it is, how many moves are possible).
+- **An AI model inside the panel**: a logistic regression, trained in the browser on the loaded games, separates the effect of the clock from the effect of the position (stage of the game, how clearly one side is ahead, how complex the position is).
 
 The panel shows **"Developed by Alper Kağan Kaya, Fall 2026"** at the bottom of every view, including when there is no data or an error.
 
@@ -248,12 +248,12 @@ The z-test above compares moves with little time against all other moves. But lo
 
 Every move of the analysed player is one training example ([`features.ts`](alperkagankaya-lichesspressure-panel/src/ai/features.ts)). The inputs describe the situation **before** the move, that is, what the player faced while thinking:
 
-| Factor | Value | Reported per |
+| Factor (label in the panel) | Value | Reported per |
 |---|---|---|
-| Clock | Time left as a share of the starting time | 10% less of the starting clock |
-| Game phase | Move number | 10 moves later |
-| One-sided position | Distance of the mover's winning chances from 50% | 10 points further from equal |
-| Complexity | Number of legal moves (chess.js on the FEN from the data source) | 10 more legal moves |
+| **Less time — like-for-like** | Time left as a share of the starting time | 10% less of the starting clock |
+| **Later in the game** | Move number | 10 moves later |
+| **One side clearly ahead** | Distance of the mover's winning chances from 50% | 10 points further from 50–50 |
+| **More complex position** | Number of possible (legal) moves, counted with chess.js on the FEN from the data source | 10 more possible moves |
 
 The target is 1 if the move was a mistake or blunder (by the thresholds above), otherwise 0. A factor that is missing or constant in the data is left out automatically.
 
@@ -265,7 +265,7 @@ The target is 1 if the move was a mistake or blunder (by the thresholds above), 
 - **Uncertainty**: the inverse of the Hessian matrix is the covariance of the coefficients. It gives a standard error, a 95% confidence interval and a p-value for each factor ([`model.ts`](alperkagankaya-lichesspressure-panel/src/ai/model.ts)).
 - **Readable effects**: each coefficient is turned into an **odds ratio** for a readable step, for example "×1.10 per 10% less of the starting clock".
 - **Risk curve**: the predicted error risk as the clock runs from 100% to 0%, with the other factors at their average. The 95% band comes from the delta method.
-- **Unadjusted comparison**: the same model is also trained with the clock only. The difference between the two clock effects shows how much the position changes the picture.
+- **Like-for-like vs. all moves mixed**: the same model is also trained with the clock only (*Less time — all moves mixed* in the panel). The full model compares moves in similar situations (*Less time — like-for-like*). The difference between the two clock effects shows how much the position changes the picture.
 - **Verdict**: "Yes" if the adjusted clock effect is above 1 with p < 0.05, otherwise "No clear effect".
 - **Minimum data**: 100 moves, 15 errors and 5 games. Below that the tab asks for more games instead of guessing.
 
@@ -287,16 +287,16 @@ Same 50 analysed blitz games as above (1,935 moves, 131 mistakes or blunders):
 
 | Factor | Odds ratio (95% CI) | p |
 |---|---|---|
-| **10% less of the starting clock** | **×1.10 (1.01–1.20)** | **0.027** |
-| 10 moves later | ×1.07 (0.87–1.30) | 0.54 |
-| 10 points further from equal | ×0.79 (0.71–0.89) | < 0.001 |
-| 10 more legal moves | ×1.31 (1.08–1.58) | 0.005 |
-| *Clock alone, not adjusted* | *×1.03 (0.98–1.09)* | *0.24* |
+| **Less time — like-for-like** (per 10% less of the starting clock) | **×1.10 (1.01–1.20)** | **0.027** |
+| Later in the game (per 10 moves) | ×1.07 (0.87–1.30) | 0.54 |
+| One side clearly ahead (per 10 points further from 50–50) | ×0.79 (0.71–0.89) | < 0.001 |
+| More complex position (per 10 more possible moves) | ×1.31 (1.08–1.58) | 0.005 |
+| *Less time — all moves mixed (per 10% less of the starting clock)* | *×1.03 (0.98–1.09)* | *0.24* |
 
-- **Looking at the clock alone, there is no clear effect**, in line with the z-test ("No").
-- **With the position held equal, less time does raise the odds of an error.** The predicted risk in an average position goes from 3.9% with a full clock to 9.6% with an empty one.
+- **With all moves mixed together, there is no clear effect**, in line with the z-test ("No").
+- **Comparing like with like (similar situations), less time does raise the odds of an error.** The predicted risk in an average position goes from 3.9% with a full clock to 9.6% with an empty one.
 - Why the simple view misses it: when the clock runs low the game is often already decided. In a decided position even a bad move hardly changes the winning chances, so few moves count as errors (odds ratio 0.79). This hides the clock effect until the model accounts for it.
-- Positions with more possible moves lead to more errors (×1.31). The game phase adds nothing once the other factors are known.
+- More complex positions, with more possible moves, lead to more errors (×1.31). The stage of the game adds nothing once the other factors are known.
 - **Prediction quality is modest:** the cross-validated AUC is 0.59, against 0.48 for the clock alone, and the log-loss is 0.244 against 0.248 for always guessing the average. Single errors are hard to predict from four numbers. The model is meant to **explain which factors matter**, not to forecast single moves, and the panel says so.
 
 Live results change as the player plays new games.
