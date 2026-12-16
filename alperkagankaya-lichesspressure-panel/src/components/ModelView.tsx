@@ -5,6 +5,7 @@ import { useStyles2, useTheme2 } from '@grafana/ui';
 import { Coefficient, ModelReport } from '../ai/model';
 import { describeModel } from '../ai/describeModel';
 import { formatPValue } from '../utils/format';
+import { useElementHeight } from '../utils/useElementHeight';
 
 interface Props {
   report: ModelReport;
@@ -14,6 +15,7 @@ interface Props {
 }
 
 const VERDICT_COLORS = { 'more-errors': 'error', 'no-clear-effect': 'success', 'fewer-errors': 'success' } as const;
+// Expected height of the verdict + explanation; the real height is measured, as long names wrap.
 const HEADER_HEIGHT = 76;
 const TITLE_HEIGHT = 22;
 const NOTES_HEIGHT = 84;
@@ -158,6 +160,7 @@ const RiskCurve = ({ report, width, height }: { report: ModelReport; width: numb
 // "AI model" tab: logistic regression of mistake/blunder on the clock and the position.
 export const ModelView = ({ report, name, width, height }: Props) => {
   const styles = useStyles2(getStyles);
+  const [headerRef, headerHeight] = useElementHeight(HEADER_HEIGHT);
   const text = describeModel(report, name);
 
   if (report.status !== 'ok') {
@@ -173,7 +176,7 @@ export const ModelView = ({ report, name, width, height }: Props) => {
   }
 
   const wide = width >= 800;
-  const bodyHeight = Math.max(160, height - HEADER_HEIGHT - NOTES_HEIGHT - FOOTNOTE_HEIGHT - GAPS);
+  const bodyHeight = Math.max(160, height - headerHeight - NOTES_HEIGHT - FOOTNOTE_HEIGHT - GAPS);
   const forestWidth = wide ? Math.floor(width * 0.55) : width;
   const curveWidth = wide ? width - forestWidth - 16 : width;
   const rows = [...report.coefficients.map((c) => ({ c })), { c: report.naiveClock!, naive: true }];
@@ -185,7 +188,7 @@ export const ModelView = ({ report, name, width, height }: Props) => {
 
   return (
     <div className={styles.wrapper} style={{ width, height }} data-testid="model-view">
-      <div className={styles.header}>
+      <div className={styles.header} ref={headerRef}>
         <div className={styles.headline} data-testid="model-verdict" data-verdict={report.verdict}>
           <span className={styles.badge(VERDICT_COLORS[report.verdict!])} />
           {text.headline}
@@ -217,7 +220,7 @@ export const ModelView = ({ report, name, width, height }: Props) => {
 
 const getStyles = (theme: GrafanaTheme2) => ({
   wrapper: css({ display: 'flex', flexDirection: 'column', gap: theme.spacing(1), overflow: 'auto' }),
-  header: css({ height: HEADER_HEIGHT, overflow: 'hidden', flexShrink: 0 }),
+  header: css({ flexShrink: 0 }),
   headline: css({
     fontSize: theme.typography.h4.fontSize,
     fontWeight: theme.typography.fontWeightMedium,

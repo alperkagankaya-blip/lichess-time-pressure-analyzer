@@ -7,6 +7,7 @@ import { PressureReport, worstLowTimeMoves } from '../analysis/timePressure';
 import { Thresholds } from '../analysis/blunders';
 import { describeReport } from '../analysis/describe';
 import { formatClock, formatDrop, formatPercent, moveLabel } from '../utils/format';
+import { useElementHeight } from '../utils/useElementHeight';
 
 interface Props {
   report: PressureReport;
@@ -28,6 +29,7 @@ const VERDICT_COLORS = {
   'not-enough-data': 'secondary',
 } as const;
 // Fixed heights of the parts around the bar chart, so the chart gets exactly the space that is left.
+// Expected height of the verdict + explanation; the real height is measured, as long names wrap.
 const HEADER_HEIGHT = 76;
 const TITLE_HEIGHT = 22;
 const FOOTNOTE_HEIGHT = 36;
@@ -70,10 +72,11 @@ const BucketChart = ({ report, width, height }: { report: PressureReport; width:
 // "Time pressure" tab: the answer, the error rate per clock bucket and the worst moves under time pressure.
 export const PressureView = ({ report, games, name, thresholds, width, height, onSelectMove }: Props) => {
   const styles = useStyles2(getStyles);
+  const [headerRef, headerHeight] = useElementHeight(HEADER_HEIGHT);
   const { headline, detail } = describeReport(report, name);
   const worst = worstLowTimeMoves(report);
   const wide = width >= 700;
-  const bodyHeight = Math.max(120, height - HEADER_HEIGHT - FOOTNOTE_HEIGHT - GAPS);
+  const bodyHeight = Math.max(120, height - headerHeight - FOOTNOTE_HEIGHT - GAPS);
   const chartWidth = wide ? Math.floor(width * 0.55) : width;
   // In narrow panels the worst-moves list goes below the chart and the panel scrolls.
   const chartHeight = (wide ? bodyHeight : Math.max(140, Math.floor(bodyHeight * 0.6))) - TITLE_HEIGHT;
@@ -84,7 +87,7 @@ export const PressureView = ({ report, games, name, thresholds, width, height, o
 
   return (
     <div className={styles.wrapper} style={{ width, height }} data-testid="pressure-view">
-      <div className={styles.header}>
+      <div className={styles.header} ref={headerRef}>
         <div className={styles.headline} data-testid="pressure-verdict" data-verdict={report.verdict}>
           <span className={styles.badge(VERDICT_COLORS[report.verdict])} />
           {headline}
@@ -127,7 +130,7 @@ export const PressureView = ({ report, games, name, thresholds, width, height, o
 
 const getStyles = (theme: GrafanaTheme2) => ({
   wrapper: css({ display: 'flex', flexDirection: 'column', gap: theme.spacing(1), overflow: 'auto' }),
-  header: css({ height: HEADER_HEIGHT, overflow: 'hidden', flexShrink: 0 }),
+  header: css({ flexShrink: 0 }),
   headline: css({
     fontSize: theme.typography.h4.fontSize,
     fontWeight: theme.typography.fontWeightMedium,
