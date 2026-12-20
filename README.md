@@ -2,7 +2,8 @@
 
 **MIS 233.01 Advanced Web Development – Final Project, Fall 2026**
 **Developed by Alper Kağan Kaya** (individual project, group of one)  
-**Repository:** <https://github.com/alperkagankaya-blip/lichess-time-pressure-analyzer>
+**Repository:** <https://github.com/alperkagankaya-blip/lichess-time-pressure-analyzer>  
+**Demo video:** <https://youtu.be/B3QBkWd5HVQ>
 
 Two Grafana plugins that answer one question about a chess player:
 
@@ -429,7 +430,7 @@ As the assignment asks, these are the bonuses I believe the project earns, with 
 | **Good code** (1–3) | TypeScript; pure, tested logic kept apart from the UI; lint and typecheck clean | `src/` folders |
 | **Documentation** (1) | This README | – |
 | **GitHub** (1) | Public repository: <https://github.com/alperkagankaya-blip/lichess-time-pressure-analyzer> | – |
-| **YouTube** (1) | Demo video: *link added at submission* | – |
+| **YouTube** (1) | Demo video: <https://youtu.be/B3QBkWd5HVQ> | – |
 | **UI/UX quality** (+) | Light and dark themes, wide and narrow layouts, errors shown in the panel, clear verdict sentence | screenshots |
 
 ---
