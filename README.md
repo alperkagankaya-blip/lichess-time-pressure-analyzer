@@ -314,6 +314,8 @@ Live results change as the player plays new games.
 
 ## How it was built
 
+Developed with the help of Claude (Anthropic), an AI coding assistant, as permitted by the course syllabus.
+
 The project was built in five steps. Each step was checked in a running Grafana (Docker) before the next one began.
 
 1. **Minimal panel.** Scaffolded with `@grafana/create-plugin`. Showed the credit line, verified that the plugin loads in Grafana 13.2.4, and added a first unit test and e2e test.
